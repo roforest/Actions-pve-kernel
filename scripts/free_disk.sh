@@ -1,28 +1,23 @@
-apt purge -y '^ghc*'
-apt purge -y '^dotnet-.*'
-apt purge -y '^llvm-.*'
-apt purge -y 'php.*'
-apt purge -y '^temurin-.*-jdk'
-apt purge -y azure-cli google-cloud-sdk hhvm google-chrome-stable microsoft-edge-stable firefox powershell mono-devel mysql* postgresql* mongodb* libpq-dev moby-* cabal* clang* gfortran-* powershell kubectl r-base
-apt-get autoremove -y
-apt-get autoclean -y
-rm -rf /opt/*
-rm -rf /imagegeneration
-rm -rf /usr/share/dotnet/
-rm -rf /usr/share/swift/
-rm -rf /usr/share/kotlinc
-rm -rf /usr/share/miniconda
-rm -rf /usr/share/sbt
-rm -rf /usr/local/lib/android/
-rm -rf /usr/local/julia*
-rm -rf /usr/local/share/phantomjs*
-rm -rf /usr/local/share/boost
-rm -rf /usr/local/aws-cli
-rm -rf /usr/lib/jvm
-rm -rf /usr/share/az_*
-rm -rf /opt/pipx
-rm -rf /opt/hostedtoolcache
-docker rmi $(docker image ls -q --filter "reference=node*")
-docker rmi $(docker image ls -q --filter "reference=buildpack*")
-docker rmi $(docker image ls -q --filter "reference=alpine*")
-docker rmi $(docker image ls -q --filter "reference=ubuntu*")
+#!/bin/bash
+# Best-effort cleanup of the GitHub runner image. Never fail the build job.
+purge() { apt-get purge -y "$@" || true; }
+
+purge '^ghc*'
+purge '^dotnet-.*'
+purge '^llvm-.*'
+purge 'php.*'
+purge '^temurin-.*-jdk'
+purge azure-cli google-cloud-sdk hhvm google-chrome-stable microsoft-edge-stable firefox powershell mono-devel 'mysql*' 'postgresql*' 'mongodb*' libpq-dev 'moby-*' 'cabal*' 'clang*' 'gfortran-*' kubectl r-base
+apt-get autoremove -y || true
+apt-get autoclean -y || true
+
+rm -rf /opt/* /imagegeneration /usr/share/dotnet/ /usr/share/swift/ /usr/share/kotlinc \
+       /usr/share/miniconda /usr/share/sbt /usr/local/lib/android/ /usr/local/julia* \
+       /usr/local/share/phantomjs* /usr/local/share/boost /usr/local/aws-cli \
+       /usr/lib/jvm /usr/share/az_* /opt/pipx /opt/hostedtoolcache
+
+for ref in 'node*' 'buildpack*' 'alpine*' 'ubuntu*'; do
+  docker image ls -q --filter "reference=$ref" | xargs -r docker rmi || true
+done
+
+exit 0
