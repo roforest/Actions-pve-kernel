@@ -46,11 +46,10 @@ jobs:
         cd pve-kernel
         sed -i 's/${LINUX_TOOLS_DBG_DEB}/# ${LINUX_TOOLS_DBG_DEB}/' Makefile
         
-    - name: Disable fwcheck and abicheck
+    - name: Skip ABI check
       run: |
         cd pve-kernel
-        perl -pi -e 's/\b(?:fwcheck|abicheck)\b//g' debian/rules
-        sed -i -E '/^[[:space:]]*(fwcheck|abicheck):/d' debian/rules
+        sed -i -E 's@^([[:space:]]*)debian/rules fwcheck abicheck[[:space:]]*$@\1debian/rules fwcheck@' debian/rules
         # ABI check compares against the official kernel built with a different rustc;
         # Rust symbol hashes will never match, so disable it explicitly.
         sed -i -E 's/^SKIPABI[[:space:]]*=[[:space:]]*.*/SKIPABI=1/' Makefile
