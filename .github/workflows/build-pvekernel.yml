@@ -24,7 +24,7 @@ jobs:
 
     steps:
     - name: Checkout
-      uses: actions/checkout@main
+      uses: actions/checkout@v4
     
     - name: Initialization environment
       env:
@@ -98,7 +98,7 @@ jobs:
         echo "version=$(ls abi-prev* | sed  's/abi-prev/pve-kernel/g' | sed 's/-pve//g')" >> $GITHUB_OUTPUT
       
     - name: Upload kernel directory
-      uses: actions/upload-artifact@master
+      uses: actions/upload-artifact@v4
       if: steps.compile.outputs.status == 'success' && env.UPLOAD_BIN_DIR == 'true'
       with:
         name: ${{ format('{0}-roforest', steps.getverion.outputs.version) }} 
