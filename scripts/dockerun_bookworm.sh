@@ -1,7 +1,8 @@
 #!/bin/bash
+set -e
 apt update
 apt-get install -y wget
-wget http://download.proxmox.com/debian/proxmox-release-bookworm.gpg -O /etc/apt/trusted.gpg.d/proxmox-release-bookworm.gpg
+wget https://download.proxmox.com/debian/proxmox-release-bookworm.gpg -O /etc/apt/trusted.gpg.d/proxmox-release-bookworm.gpg
 chmod +r /etc/apt/trusted.gpg.d/proxmox-release-bookworm.gpg
 echo "deb http://download.proxmox.com/debian/pve bookworm pve-no-subscription" >>/etc/apt/sources.list
 apt-get update

@@ -1,0 +1,4 @@
+# Keep shell scripts and workflows LF even when edited on Windows,
+# otherwise bash in the Actions runners fails with "$'\r': command not found".
+*.sh text eol=lf
+*.yml text eol=lf

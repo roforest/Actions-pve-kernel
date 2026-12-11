@@ -1,7 +1,8 @@
 #!/bin/bash
+set -e
 apt update
 apt-get install -y wget
-wget http://download.proxmox.com/debian/proxmox-release-bullseye.gpg -O /etc/apt/trusted.gpg.d/proxmox-release-bullseye.gpg
+wget https://download.proxmox.com/debian/proxmox-release-bullseye.gpg -O /etc/apt/trusted.gpg.d/proxmox-release-bullseye.gpg
 chmod +r /etc/apt/trusted.gpg.d/proxmox-release-bullseye.gpg
 echo "deb http://download.proxmox.com/debian/pve bullseye pve-no-subscription" >>/etc/apt/sources.list
 apt-get update

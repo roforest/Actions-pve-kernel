@@ -1,4 +1,5 @@
 #!/bin/bash
+set -e
 apt update
 apt-get install -y wget
 wget https://enterprise.proxmox.com/debian/proxmox-archive-keyring-trixie.gpg -O /usr/share/keyrings/proxmox-archive-keyring.gpg

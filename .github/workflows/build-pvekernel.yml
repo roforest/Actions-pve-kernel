@@ -50,6 +50,9 @@ jobs:
       run: |
         cd pve-kernel
         sed -i "s/rules fwcheck abicheck/rules abicheck/" debian/rules
+        # ABI check compares against the official kernel built with a different rustc;
+        # Rust symbol hashes will never match, so run it in no-fail mode.
+        sed -i "s/^SKIPABI=0/SKIPABI=1/" Makefile
         
     - name: Freeing up disk space on CI system
       run: |
