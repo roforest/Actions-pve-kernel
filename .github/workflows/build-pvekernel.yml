@@ -46,13 +46,15 @@ jobs:
         cd pve-kernel
         sed -i 's/${LINUX_TOOLS_DBG_DEB}/# ${LINUX_TOOLS_DBG_DEB}/' Makefile
         
-    - name: Disable fwcheck
+    - name: Disable fwcheck and abicheck
       run: |
         cd pve-kernel
-        sed -i "s/rules fwcheck abicheck/rules abicheck/" debian/rules
+        perl -pi -e 's/\b(?:fwcheck|abicheck)\b//g' debian/rules
+        sed -i -E '/^[[:space:]]*(fwcheck|abicheck):/d' debian/rules
         # ABI check compares against the official kernel built with a different rustc;
-        # Rust symbol hashes will never match, so run it in no-fail mode.
-        sed -i "s/^SKIPABI=0/SKIPABI=1/" Makefile
+        # Rust symbol hashes will never match, so disable it explicitly.
+        sed -i -E 's/^SKIPABI[[:space:]]*=[[:space:]]*.*/SKIPABI=1/' Makefile
+        grep -q '^SKIPABI=' Makefile || printf '\nSKIPABI=1\n' >> Makefile
         
     - name: Freeing up disk space on CI system
       run: |
